@@ -52,7 +52,7 @@ data Method
 data Endpoint
   = Conversations
   -- ^ @/conversations@
-  | Conversation String
+  | ConversationEndpoint String
   -- ^ @/conversations/{id}@
   | Events
   -- ^ @/events@
@@ -104,7 +104,7 @@ renderMethod DELETE = "DELETE"
 -- | Render an endpoint as a path below 'apiBase'.
 renderEndpoint :: Endpoint -> String
 renderEndpoint Conversations = "/conversations"
-renderEndpoint (Conversation conversationId) =
+renderEndpoint (ConversationEndpoint conversationId) =
   "/conversations/" ++ urlEncode conversationId
 renderEndpoint Events = "/events"
 
@@ -154,7 +154,7 @@ getConversations key params = request GET key Conversations params Nothing
 
 -- | Fetch one conversation by its identifier.
 getConversation :: ApiKey -> String -> Request
-getConversation key conversationId = request GET key (Conversation conversationId) [] Nothing
+getConversation key conversationId = request GET key (ConversationEndpoint conversationId) [] Nothing
 
 -- | List events. Supports query parameters such as @conversation_id@.
 getEvents :: ApiKey -> [(String, String)] -> Request
