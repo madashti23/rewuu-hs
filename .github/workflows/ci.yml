@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: haskell-actions/setup@v2
+        with:
+          ghc-version: '9.8.4'
+          cabal-version: '3.10'
+
+      - name: Check package metadata
+        run: cabal check
+
+      - name: Build library
+        run: cabal build
+
+      - name: Build release tarball
+        run: cabal sdist
+
+      - name: Show tarball
+        run: ls -l dist-newstyle/sdist/

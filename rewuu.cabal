@@ -1,0 +1,29 @@
+cabal-version:      2.4
+name:               rewuu
+version:            0.1.0.0
+synopsis:           API client for Rewuu Feedback Forms
+description:
+  A small, dependency-free Haskell client for the Rewuu Feedback Forms REST API.
+  It provides typed request and response records plus URL builders for the
+  conversations, single conversation and events endpoints.
+  .
+  See the API guide at <https://rewuu.com/integrations/api>.
+homepage:           https://rewuu.com
+bug-reports:        https://github.com/madashti23/rewuu-hs/issues
+license:            MIT
+license-file:       LICENSE
+author:             Mohammed Ali Dashti
+maintainer:         madashti23@gmail.com
+copyright:          2026 Rewuu
+category:           Web
+build-type:         Simple
+extra-source-files:
+  README.md
+  CHANGELOG.md
+
+library
+  exposed-modules:  Rewuu
+  hs-source-dirs:   src
+  build-depends:
+    base >= 4.14 && < 5
+  default-language: Haskell2010
