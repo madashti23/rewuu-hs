@@ -32,3 +32,9 @@ jobs:
 
       - name: Show tarball
         run: ls -l dist-newstyle/sdist/
+
+      - name: Upload sdist artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rewuu-0.1.0.0-sdist
+          path: dist-newstyle/sdist/*.tar.gz
